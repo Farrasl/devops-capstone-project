@@ -1,5 +1,11 @@
 # devops-capstone-project
 
+
+![Build Status](https://github.com/Farrasl/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
+Brief description of the DevOps Capstone Project.
+
+
 ## Description
 
 This project is a DevOps Capstone Project that demonstrates the implementation
