@@ -1,3 +1,12 @@
+# devops-capstone-project
+
+## Description
+
+This project is a DevOps Capstone Project that demonstrates the implementation
+of a complete DevOps workflow, including Agile planning, REST API development,
+automated testing, CI/CD, containerization with Docker, Kubernetes deployment,
+and Tekton pipeline automation.
+
 # DevOps Capstone Template
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
