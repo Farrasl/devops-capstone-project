@@ -1,17 +1,28 @@
 FROM python:3.9-slim
 
-# Create working folder and install dependencies
+# Create a non-root user
+RUN useradd -m -u 1000 appuser
+
+# Set working directory
 WORKDIR /app
+
+# Copy dependency file
 COPY requirements.txt .
+
+# Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the application contents
-COPY service/ ./service/
+# Copy all application files
+COPY . .
 
-# Switch to a non-root user
-RUN useradd --uid 1000 theia && chown -R theia /app
-USER theia
+# Change ownership of application files
+RUN chown -R appuser:appuser /app
 
-# Run the service
+# Switch to non-root user
+USER appuser
+
+# Expose application port
 EXPOSE 8080
-CMD ["gunicorn", "--bind=0.0.0.0:8080", "--log-level=info", "service:app"]
+
+# Run application with Gunicorn
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "service:app"]
